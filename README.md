@@ -1,70 +1,209 @@
-CODING TANK COBOL - FECHAMENTO DO LOTE DE COMPENSACAO
-====================================================
+# Coding Tank Mainframe - Cards & Payments
 
-O que e: o ambiente local do curso (o mesmo simulador de JES/JCL, agora
-com INCLUDE, OMIT e OUTFIL no SORT) e a base do desafio. Leia o
-enunciado antes de comecar.
+Projeto do Coding Tank da formação Cognizant GenC Mainframe em parceria com Ada Tech. Desenvolvido em equipe por @deborahleitedias, @glendadelfy e @thiglfa com o objetivo de implementar o processamento batch de um lote de compensação de um emissor de cartões, utilizando COBOL, JCL e SORT.
 
-PASTAS
-  copybooks  CTBLOTE  layout do lote de compensacao (header, detalhe e
-                      trailer)
-             CTBTAXA  layout da tabela de taxas de intercambio e tarifa
-             CTBREJ   layout das rejeitadas (saida da validacao)
-             CTBVAL   layout das transacoes valoradas
-             NAO ALTERE OS COPYBOOKS: eles sao o contrato entre as partes.
-  jcl        CTBALOC   aloca as bibliotecas e os arquivos (uma vez)
-             CTBCARGA  carrega o lote do dia, um lote pequeno para testes e a
-                       tabela de taxas (pode ser submetido de novo para
-                       restaurar os arquivos)
-             CTBCOMP   compila um programa (troque o SET PGM=)
-             CTBJOB    esqueleto do job do desafio (a parte 2 completa)
-  cobol      esqueletos dos programas CTBVALID, CTBVALOR e CTBLIQUI, com
-             arquivos, FILE STATUS, leitura, gravacao e SYSOUT prontos.
-             O grupo completa os trechos marcados com COMPLETAR.
+## Visão geral
 
-INSTALACAO (ENCONTRO 1)
-1. Descompacte a pasta em C:\codingtank (caminho curto, sem acentos) e
-   abra no VS Code: File > Open Folder > C:\codingtank.
-2. Submeta jcl\CTBALOC.jcl (Ctrl+Shift+B com o arquivo aberto). RC 0.
-3. Copie os arquivos da pasta copybooks para catalogo\ALUNO.CTB.COPY, os
-   da pasta cobol para catalogo\ALUNO.CTB.COBOL e os da pasta jcl para
-   catalogo\ALUNO.CTB.JCL (arraste os arquivos no VS Code). Se voce mudou
-   o usuario no config.txt, troque ALUNO pelo seu.
-4. Submeta o CTBCARGA. RC 0, com tres steps.
-5. Confira os dados:
-      VER ALUNO.CTB.LOTE           (120 registros: header, 118 detalhes
-                                    e trailer)
-      VER ALUNO.CTB.LOTE.EXEMPLO   (12 registros: lote pequeno para testes)
-      VER ALUNO.CTB.TAXAS          (8 linhas)
+A solução realiza a leitura, classificação, validação e processamento financeiro das transações, gerando arquivos de saída e um relatório de liquidação.
 
-DURANTE O DESAFIO
-- Cada programa e compilado com o CTBCOMP, trocando o SET PGM=. Com
-  COBOL e LKED em 0 ou 4, o programa foi gerado.
-- O CTBJOB so roda de ponta a ponta depois que a parte 2 completar os
-  DDs. Ate la, cada parte testa o proprio programa com um job pequeno e
-  um arquivo de teste montado nos layouts dos copybooks.
-- Para rodar o job com outro lote, troque so a linha SET LOTE= do CTBJOB.
-- O SYSOUT de cada step e o relatorio ficam em spool\CTBJOB_<numero>.
-  Para ver um arquivo registro por registro: VER <nome do dataset>.
-- Campo numerico com brancos ou letras derruba o programa com abend S0C7,
-  como no mainframe. Teste o conteudo antes de fazer conta com ele.
+## Objetivo 
 
-O QUE O SIMULADOR FAZ NO SORT
-SORT FIELDS com CH e ZD (A ou D), INCLUDE COND= e OMIT COND= com
-EQ, NE, GT, GE, LT, LE, AND e OR, e OUTFIL FNAMES= com INCLUDE=, OMIT= ou
-SAVE. Constantes C'...', X'...' e numeros (para ZD). O SORTOUT continua
-recebendo todos os registros quando existe no step. Mensagens SIM sao do
-simulador e nao existem no z/OS.
+Simular o processamento de um lote de compensação de cartões, desde a entrada dos registros até a consolidação dos valores envolvidos na liquidação.
 
-MAC E LINUX
-1. Instale o PowerShell 7 e o GnuCOBOL:
-   Mac:   brew install powershell gnucobol
-   Linux: o pacote gnucobol da distribuicao e o PowerShell 7 (pwsh)
-2. O Ctrl+Shift+B funciona igual (no Mac, Cmd+Shift+B).
-   No terminal: sh SUBMIT.sh jcl/CTBALOC.jcl  e  sh VER.sh ALUNO.CTB.LOTE
+O processamento contempla:
+- Leitura e classificação dos registros do lote.
+- Validação estrutural e das regras de negócio.
+- Separação das transações aceitas e rejeitadas.
+- Cálculo dos valores de intercâmbio e tarifas.
+- Consolidação das informações e geração do relatório de liquidação.
 
-O QUE FUNCIONA
-JOB, EXEC PGM=, EXEC IGYWCL (compilacao), DD, SET, IF/THEN/ELSE/ENDIF,
-COND, IEFBR14, IEBGENER, SORT, IDCAMS (DEFINE GDG, DELETE, REPRO, PRINT,
-LISTCAT, SET MAXCC), GDG com (+1)/(0)/(-1) e programas COBOL.
-Db2 (IKJEFT01) e TSO nao existem neste ambiente.
+## Tecnologias utilizadas
+
+- COBOL: Desenvolvimento dos programas de processamento.
+- JCL: Definição e execução dos jobs 
+- SORT: Classificação e manipulação dos registros.
+- GnuCOBOL: Compilação e execução local dos programas COBOL.
+- PowerShell: Execução dos scripts de submissão e consulta.
+- Git e GitHub: Versionamento e colaboração no desenvolvimento.
+
+## Fluxo de processamento
+
+O fluxo completo é coordenado pelo CTBJOB.jcl.
+
+1. **Alocação:** Alocação das bibliotecas e dos arquivos necessários.
+2. **Carga:** Carga dos arquivos de entrada e da tabela de taxas.
+3. **Classificação:** Classificação dos registros utilizando SORT.
+4. **Validação:** Validação do lote pelo CTBVALID.
+5. **Processamento financeiro:** Processamento financeiro pelo CTBVALOR.
+6. **Consolidação:** Consolidação e geração do relatório pelo CTBLIQUI.
+
+## Estrutura do projeto
+
+```text
+coding-tank-mainframe/
+│
+├── .vscode/
+│   ├── settings.json
+│   └── tasks.json
+│
+├── catalogo/
+│   └── Bibliotecas e datasets utilizados pelo simulador
+│
+├── cobol/
+│   ├── CTBVALID.cbl
+│   ├── CTBVALOR.cbl
+│   └── CTBLIQUI.cbl
+│
+├── copybooks/
+│   ├── CTBLOTE.cpy
+│   ├── CTBREJ.cpy
+│   ├── CTBTAXA.cpy
+│   └── CTBVAL.cpy
+│
+├── jcl/
+│   ├── CTBALOC.jcl
+│   ├── CTBCARGA.jcl
+│   ├── CTBCOMP.jcl
+│   ├── CTBGDG.jcl
+│   └── CTBJOB.jcl
+│
+├── sistema/
+│   ├── config.txt
+│   └── jes.ps1
+│
+├── spool/
+│   └── Saídas e registros das execuções
+│
+├── SUBMIT.bat
+├── SUBMIT.sh
+├── VER.bat
+├── VER.sh
+└── README.md
+```
+
+## Diretórios e arquivos
+
+- cobol/: fontes dos programas COBOL.
+- copybooks/: estruturas compartilhadas utilizadas pelos programas.
+- jcl/: jobs responsáveis pela alocação, carga, compilação e integração.
+- catalogo/: bibliotecas e datasets utilizados pelo simulador local.
+- sistema/: configurações e scripts que compõem o ambiente de execução.
+- spool/: registros e resultados das submissões.
+- SUBMIT: scripts para submissão dos jobs.
+- VER: scripts para consulta dos datasets.
+
+## Estrutura dos registros
+
+O arquivo de lote utiliza registros de tamanho fixo, organizados em três tipos:
+
+00 Lote processado sem rejeições.
+
+04 Lote consistente, com registros rejeitados.
+
+08 Lote recusado por inconsistência estrutural ou divergência nos totais.
+
+16 Erro de arquivo durante o processamento.conferência.
+
+Os layouts são definidos nos copybooks e compartilhados entre os programas.
+
+Importante: os copybooks representam o contrato de dados entre as etapas do processamento. Alterações em seus layouts devem ser avaliadas considerando todos os programas envolvidos.
+
+
+## Pré-requisitos
+
+Para executar o projeto no ambiente local, são necessários:
+- Windows, Linux ou macOS.
+- Visual Studio Code.
+- GnuCOBOL.
+- PowerShell 7.
+- Git.
+
+No Windows, o projeto utiliza os scripts .bat para submissão e consulta dos datasets.
+
+No Linux e macOS, são disponibilizados scripts .sh.
+
+
+## Execução
+
+### 1. Cofiguração
+
+Clone o repositório:
+git clone https://github.com/deborahleitedias/coding-tank-mainframe.git
+
+Acesse o diretório:
+cd coding-tank-mainframe
+
+Abra o projeto no Visual Studio Code.
+
+### 2. Preparar o ambiente
+
+Confira o arquivo:
+sistema/config.txt
+
+Verifique as configurações do compilador COBOL, do utilitário SORT e demais parâmetros utilizados pelo simulador.
+
+### 3. Preparar datasets
+
+Execute o job de alocação (apenas uma vez):
+.\SUBMIT.bat jcl\CTBALOC.jcl
+
+Execute o job de gerenciamento de versões de dataset (apenas uma vez):
+.\SUBMIT.bat jcl\CTBGDG.jcl
+
+Essa etapa prepara as bibliotecas e os arquivos necessários para o processamento.
+
+### 4. Carregar os arquivos de entrada
+
+Execute:
+.\SUBMIT.bat jcl\CTBCARGA.jcl
+
+O job realiza a carga dos arquivos de entrada e da tabela de taxas.
+
+### 5. Compilar os programas
+
+Utilize o job CTBCOMP.jcl, configurando o programa desejado por meio do parâmetro SET PGM.
+
+Compile os programas:
+
+CTBVALID
+
+CTBVALOR
+
+CTBLIQUI
+
+A compilação deve ser realizada antes da execução da integração.
+
+### 6. Consultar os resultados
+
+Os registros das execuções ficam disponíveis no diretório spool/.
+
+Para consultar um dataset:
+.\VER.bat ALUNO.CTB.LOTE
+
+Substitua o nome pelo dataset que deseja consultar.
+
+## Códigos de retorno 
+
+O CTBVALID utiliza os seguintes códigos de retorno:
+
+00: Lote processado sem rejeições.
+
+04: Lote consistente, com registros rejeitados.
+
+08: Lote recusado por inconsistência estrutural ou divergência nos totais.
+
+16: Erro de arquivo durante o processamento.
+
+## Ambiente de execução e limitações
+
+Este projeto utiliza um simulador local de JES/JCL, com execução dos programas COBOL por meio do GnuCOBOL.
+
+O ambiente reproduz parte do comportamento de um processamento batch em mainframe, permitindo desenvolver e testar os programas e jobs localmente.
+
+Embora utilize conceitos e estruturas de JCL e processamento mainframe, o ambiente não corresponde a uma instalação real de z/OS.
+
+Alguns recursos disponíveis no ambiente são implementações do simulador e podem apresentar diferenças em relação ao comportamento do mainframe IBM.
+
+## Documentação adicional
+
+O arquivo ENUNCIADO.txt contém o enunciado original do desafio e suas especificações.
