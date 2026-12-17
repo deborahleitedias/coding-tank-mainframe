@@ -1,4 +1,4 @@
-# Coding Tank Mainframe - Cards & Payments
+# Coding Tank COBOL - Cards & Payments
 
 Projeto do Coding Tank da formação Cognizant GenC Mainframe em parceria com Ada Tech. Desenvolvido em equipe por @deborahleitedias, @glendadelfy e @thiglfa com o objetivo de implementar o processamento batch de um lote de compensação de um emissor de cartões, utilizando COBOL, JCL e SORT.
 
