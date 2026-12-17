@@ -19,21 +19,21 @@ O processamento contempla:
 
 ## Tecnologias utilizadas
 
-COBOL: Desenvolvimento dos programas de processamento.
-JCL: Definição e execução dos jobs 
-SORT: Classificação e manipulação dos registros.
-GnuCOBOL: Compilação e execução local dos programas COBOL.
-PowerShell: Execução dos scripts de submissão e consulta.
-Git e GitHub: Versionamento e colaboração no desenvolvimento.
+- COBOL: Desenvolvimento dos programas de processamento.
+- JCL: Definição e execução dos jobs 
+- SORT: Classificação e manipulação dos registros.
+- GnuCOBOL: Compilação e execução local dos programas COBOL.
+- PowerShell: Execução dos scripts de submissão e consulta.
+- Git e GitHub: Versionamento e colaboração no desenvolvimento.
 
 ## Fluxo de processamento
 
-1- Alocação das bibliotecas e dos arquivos necessários.
-2- Carga dos arquivos de entrada e da tabela de taxas.
-3- Classificação dos registros utilizando SORT.
-4- Validação do lote pelo CTBVALID.
-5- Processamento financeiro pelo CTBVALOR.
-6- Consolidação e geração do relatório pelo CTBLIQUI.
+1. **Alocação:** Alocação das bibliotecas e dos arquivos necessários.
+2. **Carga:** Carga dos arquivos de entrada e da tabela de taxas.
+3. **Classificação:** Classificação dos registros utilizando SORT.
+4. **Validação:** Validação do lote pelo CTBVALID.
+5. **Processamento financeiro:** Processamento financeiro pelo CTBVALOR.
+6. **Consolidação:** Consolidação e geração do relatório pelo CTBLIQUI.
 
 O fluxo completo é coordenado pelo CTBJOB.jcl.
 
@@ -42,7 +42,7 @@ O fluxo completo é coordenado pelo CTBJOB.jcl.
 coding-tank-mainframe/
 │
 ├── .vscode/
-│   └── settings.json
+│   ├── settings.json
 │   └── tasks.json
 │
 ├── catalogo/
@@ -94,9 +94,9 @@ coding-tank-mainframe/
 
 O arquivo de lote utiliza registros de tamanho fixo, organizados em três tipos:
 
-0- Header: Identifica o lote e apresenta informações de controle.
-1- Detalhe: Contém os dados de cada transação.
-9- Trailer: Apresenta a quantidade e o valor total das transações para conferência.
+- **0 - Header:** Identifica o lote e apresenta informações de controle.
+- **1 - Detalhe:** Contém os dados de cada transação.
+- **9 - Trailer:** Apresenta a quantidade e o valor total das transações para conferência.
 
 Os layouts são definidos nos copybooks e compartilhados entre os programas.
 
@@ -119,7 +119,7 @@ No Linux e macOS, são disponibilizados scripts .sh.
 
 ## Execução
 
-### 1.Cofiguração
+### 1. Cofiguração
 
 Clone o repositório:
 git clone https://github.com/deborahleitedias/coding-tank-mainframe.git
@@ -129,14 +129,14 @@ cd coding-tank-mainframe
 
 Abra o projeto no Visual Studio Code.
 
-### Preparar o ambiente
+### 2. Preparar o ambiente
 
 Confira o arquivo:
 sistema/config.txt
 
 Verifique as configurações do compilador COBOL, do utilitário SORT e demais parâmetros utilizados pelo simulador.
 
-### Preparar datasets
+### 3. Preparar datasets
 
 Execute o job de alocação (apenas uma vez):
 .\SUBMIT.bat jcl\CTBALOC.jcl
@@ -146,14 +146,14 @@ Execute o job de gerenciamento de versões de dataset (apenas uma vez):
 
 Essa etapa prepara as bibliotecas e os arquivos necessários para o processamento.
 
-### Carregar os arquivos de entrada
+### 4. Carregar os arquivos de entrada
 
 Execute:
 .\SUBMIT.bat jcl\CTBCARGA.jcl
 
 O job realiza a carga dos arquivos de entrada e da tabela de taxas.
 
-### Compilar os programas
+### 5. Compilar os programas
 
 Utilize o job CTBCOMP.jcl, configurando o programa desejado por meio do parâmetro SET PGM.
 
@@ -164,7 +164,7 @@ CTBLIQUI
 
 A compilação deve ser realizada antes da execução da integração.
 
-### Consultar os resultados
+### 6. Consultar os resultados
 
 Os registros das execuções ficam disponíveis no diretório spool/.
 
@@ -177,10 +177,10 @@ Substitua o nome pelo dataset que deseja consultar.
 
 O CTBVALID utiliza os seguintes códigos de retorno:
 
-00 Lote processado sem rejeições.
-04 Lote consistente, com registros rejeitados.
-08 Lote recusado por inconsistência estrutural ou divergência nos totais.
-16 Erro de arquivo durante o processamento.
+- **00:** Lote processado sem rejeições.
+- **04:** Lote consistente, com registros rejeitados.
+- **08:** Lote recusado por inconsistência estrutural ou divergência nos totais.
+- **16:** Erro de arquivo durante o processamento.
 
 ## Ambiente de execução e limitações
 
@@ -194,4 +194,4 @@ Alguns recursos disponíveis no ambiente são implementações do simulador e po
 
 ## Documentação adicional
 
-O arquivo enunciado.txt contém o enunciado original do desafio e suas especificações.
+O arquivo ENUNCIADO.txt contém o enunciado original do desafio e suas especificações.
