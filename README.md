@@ -28,14 +28,14 @@ O processamento contempla:
 
 ## Fluxo de processamento
 
+O fluxo completo é coordenado pelo CTBJOB.jcl.
+
 1. **Alocação:** Alocação das bibliotecas e dos arquivos necessários.
 2. **Carga:** Carga dos arquivos de entrada e da tabela de taxas.
 3. **Classificação:** Classificação dos registros utilizando SORT.
 4. **Validação:** Validação do lote pelo CTBVALID.
 5. **Processamento financeiro:** Processamento financeiro pelo CTBVALOR.
 6. **Consolidação:** Consolidação e geração do relatório pelo CTBLIQUI.
-
-O fluxo completo é coordenado pelo CTBJOB.jcl.
 
 ## Estrutura do projeto
 
@@ -96,9 +96,13 @@ coding-tank-mainframe/
 
 O arquivo de lote utiliza registros de tamanho fixo, organizados em três tipos:
 
-**0 - Header:** Identifica o lote e apresenta informações de controle.
-**1 - Detalhe:** Contém os dados de cada transação.
-**9 - Trailer:** Apresenta a quantidade e o valor total das transações para conferência.
+00 Lote processado sem rejeições.
+
+04 Lote consistente, com registros rejeitados.
+
+08 Lote recusado por inconsistência estrutural ou divergência nos totais.
+
+16 Erro de arquivo durante o processamento.conferência.
 
 Os layouts são definidos nos copybooks e compartilhados entre os programas.
 
@@ -160,9 +164,12 @@ O job realiza a carga dos arquivos de entrada e da tabela de taxas.
 Utilize o job CTBCOMP.jcl, configurando o programa desejado por meio do parâmetro SET PGM.
 
 Compile os programas:
-**CTBVALID**
-**CTBVALOR**
-**CTBLIQUI**
+
+CTBVALID
+
+CTBVALOR
+
+CTBLIQUI
 
 A compilação deve ser realizada antes da execução da integração.
 
@@ -179,10 +186,13 @@ Substitua o nome pelo dataset que deseja consultar.
 
 O CTBVALID utiliza os seguintes códigos de retorno:
 
-**00:** Lote processado sem rejeições.
-**04:** Lote consistente, com registros rejeitados.
-**08:** Lote recusado por inconsistência estrutural ou divergência nos totais.
-**16:** Erro de arquivo durante o processamento.
+00: Lote processado sem rejeições.
+
+04: Lote consistente, com registros rejeitados.
+
+08: Lote recusado por inconsistência estrutural ou divergência nos totais.
+
+16: Erro de arquivo durante o processamento.
 
 ## Ambiente de execução e limitações
 
