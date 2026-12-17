@@ -57,7 +57,7 @@
        01  WS-MSG-RECUSA              PIC X(40)    VALUE SPACES.
        01  WS-DATA-PROC               PIC 9(08)    VALUE ZERO.
        01  WS-ID-LOTE                 PIC X(08)    VALUE SPACES.
-       01  WS-RRN-ANTERIOR            PIC X(12)    VALUE SPACES.
+       01  WS-RRN-ANTERIOR            PIC X(12)    VALUE LOW-VALUES.
        01  WS-MOTIVO                  PIC X(02)    VALUE SPACES.
        01  WS-MOTIVO-N REDEFINES WS-MOTIVO
                                       PIC 9(02).
