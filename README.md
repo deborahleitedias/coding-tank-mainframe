@@ -1,4 +1,4 @@
-# Coding Tank Mainframe - Cards & Payments
+# Coding Tank COBOL - Cards & Payments
 
 Projeto do Coding Tank da formação Cognizant GenC Mainframe em parceria com Ada Tech. Desenvolvido em equipe por @deborahleitedias, @glendadelfy e @thiglfa com o objetivo de implementar o processamento batch de um lote de compensação de um emissor de cartões, utilizando COBOL, JCL e SORT.
 
@@ -47,66 +47,64 @@ coding-tank-mainframe/
 │   └── tasks.json
 │
 ├── catalogo/
-│   └── Bibliotecas e datasets utilizados pelo simulador
-│
-├── cobol/
-│   ├── CTBVALID.cbl
-│   ├── CTBVALOR.cbl
-│   └── CTBLIQUI.cbl
-│
-├── copybooks/
-│   ├── CTBLOTE.cpy
-│   ├── CTBREJ.cpy
-│   ├── CTBTAXA.cpy
-│   └── CTBVAL.cpy
-│
-├── jcl/
-│   ├── CTBALOC.jcl
-│   ├── CTBCARGA.jcl
-│   ├── CTBCOMP.jcl
-│   ├── CTBGDG.jcl
-│   └── CTBJOB.jcl
+│   ├── .atrib/
+│   │   └── Atributos das bibliotecas e datasets
+│   │
+│   ├── ALUNO.CTB.COBOL/
+│   │   ├── CTBLIQUI.cbl
+│   │   ├── CTBVALID.cbl
+│   │   └── CTBVALOR.cbl
+│   │
+│   ├── ALUNO.CTB.COPY/
+│   │   ├── CTBLOTE.cpy
+│   │   ├── CTBREJ.cpy
+│   │   ├── CTBTAXA.cpy
+│   │   └── CTBVAL.cpy
+│   │
+│   ├── ALUNO.CTB.JCL/
+│   │   ├── CTBALOC.jcl
+│   │   ├── CTBCARGA.jcl
+│   │   ├── CTBCOMP.jcl
+│   │   ├── CTBGDG.jcl
+│   │   ├── CTBJOB.jcl
+│   │   └── CTBTEST.jcl
+│   │
+│   ├── ALUNO.CTB.LOAD/
+│   │   ├── CTBLIQUI.exe
+│   │   ├── CTBVALID.exe
+│   │   └── CTBVALOR.exe
+│   │
+│   └── Datasets de entrada, saída, testes e relatórios
 │
 ├── sistema/
 │   ├── config.txt
-│   └── jes.ps1
+│   ├── jes.ps1
+│   ├── jobnum.txt
+│   └── work/
+│       └── Arquivos temporários de compilação
 │
 ├── spool/
-│   └── Saídas e registros das execuções
+│   └── Logs e registros das execuções dos jobs
 │
+├── ENUNCIADO.txt
+├── README.md
 ├── SUBMIT.bat
 ├── SUBMIT.sh
 ├── VER.bat
 ├── VER.sh
-└── README.md
+└── zapp.yaml
 ```
 
-## Diretórios e arquivos
+## Organização dos componentes
 
-- cobol/: fontes dos programas COBOL.
-- copybooks/: estruturas compartilhadas utilizadas pelos programas.
-- jcl/: jobs responsáveis pela alocação, carga, compilação e integração.
-- catalogo/: bibliotecas e datasets utilizados pelo simulador local.
-- sistema/: configurações e scripts que compõem o ambiente de execução.
-- spool/: registros e resultados das submissões.
-- SUBMIT: scripts para submissão dos jobs.
-- VER: scripts para consulta dos datasets.
-
-## Estrutura dos registros
-
-O arquivo de lote utiliza registros de tamanho fixo, organizados em três tipos:
-
-00 Lote processado sem rejeições.
-
-04 Lote consistente, com registros rejeitados.
-
-08 Lote recusado por inconsistência estrutural ou divergência nos totais.
-
-16 Erro de arquivo durante o processamento.conferência.
-
-Os layouts são definidos nos copybooks e compartilhados entre os programas.
-
-Importante: os copybooks representam o contrato de dados entre as etapas do processamento. Alterações em seus layouts devem ser avaliadas considerando todos os programas envolvidos.
+- **cobol/**: contém os programas COBOL responsáveis pela validação, pelo cálculo financeiro e pela geração da liquidação.
+- **copybooks/**: define os layouts compartilhados pelas etapas do processamento. Deve ser mantido em sincronia com todos os programas que o utilizam.
+- **jcl/**: reúne os jobs de alocação, carga, compilação, gerenciamento de versões e integração completa.
+- **catalogo/**: disponibiliza as bibliotecas e os datasets utilizados pelo simulador local.
+- **sistema/**: concentra a configuração do ambiente e o script de suporte ao JES.
+- **spool/**: registra a saída dos jobs e os resultados das execuções.
+- **SUBMIT**: scripts usados para enviar os jobs ao simulador em cada sistema operacional.
+- **VER**: scripts usados para consultar o conteúdo dos datasets.
 
 
 ## Pré-requisitos
