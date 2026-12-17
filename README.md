@@ -1,6 +1,6 @@
 # Coding Tank COBOL — Fechamento do Lote de Compensação
 
-Projeto desenvolvido em equipe durante o Coding Tank COBOL, com o objetivo de implementar o processamento batch de um lote de compensação de um emissor de cartões, utilizando COBOL, JCL e SORT.
+Projeto desenvolvido em equipe por @deborahleitedias, @glendadelfy e @thiglfa durante o Coding Tank COBOL, com o objetivo de implementar o processamento batch de um lote de compensação de um emissor de cartões, utilizando COBOL, JCL e SORT.
 
 ## Visão geral
 
