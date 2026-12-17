@@ -39,6 +39,7 @@ O fluxo completo é coordenado pelo CTBJOB.jcl.
 
 ## Estrutura do projeto
 
+```text
 coding-tank-mainframe/
 │
 ├── .vscode/
@@ -78,6 +79,7 @@ coding-tank-mainframe/
 ├── VER.bat
 ├── VER.sh
 └── README.md
+```
 
 ## Diretórios e arquivos
 
@@ -94,9 +96,9 @@ coding-tank-mainframe/
 
 O arquivo de lote utiliza registros de tamanho fixo, organizados em três tipos:
 
-- **0 - Header:** Identifica o lote e apresenta informações de controle.
-- **1 - Detalhe:** Contém os dados de cada transação.
-- **9 - Trailer:** Apresenta a quantidade e o valor total das transações para conferência.
+**0 - Header:** Identifica o lote e apresenta informações de controle.
+**1 - Detalhe:** Contém os dados de cada transação.
+**9 - Trailer:** Apresenta a quantidade e o valor total das transações para conferência.
 
 Os layouts são definidos nos copybooks e compartilhados entre os programas.
 
@@ -158,9 +160,9 @@ O job realiza a carga dos arquivos de entrada e da tabela de taxas.
 Utilize o job CTBCOMP.jcl, configurando o programa desejado por meio do parâmetro SET PGM.
 
 Compile os programas:
-CTBVALID
-CTBVALOR
-CTBLIQUI
+**CTBVALID**
+**CTBVALOR**
+**CTBLIQUI**
 
 A compilação deve ser realizada antes da execução da integração.
 
@@ -177,10 +179,10 @@ Substitua o nome pelo dataset que deseja consultar.
 
 O CTBVALID utiliza os seguintes códigos de retorno:
 
-- **00:** Lote processado sem rejeições.
-- **04:** Lote consistente, com registros rejeitados.
-- **08:** Lote recusado por inconsistência estrutural ou divergência nos totais.
-- **16:** Erro de arquivo durante o processamento.
+**00:** Lote processado sem rejeições.
+**04:** Lote consistente, com registros rejeitados.
+**08:** Lote recusado por inconsistência estrutural ou divergência nos totais.
+**16:** Erro de arquivo durante o processamento.
 
 ## Ambiente de execução e limitações
 
