@@ -204,4 +204,9 @@ Alguns recursos disponíveis no ambiente são implementações do simulador e po
 
 ## Documentação adicional
 
-O arquivo ENUNCIADO.txt contém o enunciado original do desafio e suas especificações.
+Os arquivos ENUNCIADO.txt e ENUNCIADO.pdf contém os enunciados originais do desafio e suas especificações.
+
+O arquivo DOCUMENTACAO.pdf contém o fluxograma do job, com os steps, os arquivos
+e os desvios de código por retorno. O diagrama do fluxo de dados do lote do dia, e a documentação dos layouts dos arquivos campo a campo. 
+
+No arquivo TESTES.pdf constam as evidências dos testes executados considerando as regras de negócio e cenários adicionais. 
