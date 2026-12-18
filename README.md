@@ -1,4 +1,4 @@
-# Coding Tank Mainframe - Cards & Payments
+# Coding Tank COBOL - Cards & Payments
 
 Projeto do Coding Tank da formação Cognizant GenC Mainframe em parceria com Ada Tech. Desenvolvido em equipe por @deborahleitedias, @glendadelfy e @thiglfa com o objetivo de implementar o processamento batch de um lote de compensação de um emissor de cartões, utilizando COBOL, JCL e SORT.
 
@@ -105,22 +105,6 @@ coding-tank-mainframe/
 - **spool/**: registra a saída dos jobs e os resultados das execuções.
 - **SUBMIT**: scripts usados para enviar os jobs ao simulador em cada sistema operacional.
 - **VER**: scripts usados para consultar o conteúdo dos datasets.
-
-## Estrutura dos registros
-
-O arquivo de lote utiliza registros de tamanho fixo, organizados em três tipos:
-
-00 Lote processado sem rejeições.
-
-04 Lote consistente, com registros rejeitados.
-
-08 Lote recusado por inconsistência estrutural ou divergência nos totais.
-
-16 Erro de arquivo durante o processamento.conferência.
-
-Os layouts são definidos nos copybooks e compartilhados entre os programas.
-
-Importante: os copybooks representam o contrato de dados entre as etapas do processamento. Alterações em seus layouts devem ser avaliadas considerando todos os programas envolvidos.
 
 
 ## Pré-requisitos
