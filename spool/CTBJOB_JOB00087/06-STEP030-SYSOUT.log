@@ -5,15 +5,15 @@ SIM020I SORT EXECUTADO PELO GCSORT (COMPATIVEL COM DFSORT)
 GCSORT Version 01.04.00
 ========================================================
 TAKE file name
-sistema\work\JOB00083_STEP030.take
+sistema\work\JOB00087_STEP030.take
 ========================================================
 ====================================================================
  Total Records Number..............:       110
  Total Records Write Sort..........:         0
  Total Records Write Output........:       110
 ====================================================================
-Start    : Thu Dec 17 21:50:03 2026
-End      : Thu Dec 17 21:50:03 2026
+Start    : Thu Dec 17 22:38:04 2026
+End      : Thu Dec 17 22:38:04 2026
 Elapsed  Time 00hh 00mm 00ss 000ms
 
 GCSORT - Sort OK
