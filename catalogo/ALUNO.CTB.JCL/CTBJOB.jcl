@@ -10,7 +10,7 @@
 //*   - GRAVA O RELATORIO EM GDG, UMA GERACAO POR EXECUCAO;
 //*   - RODA OUTRO LOTE TROCANDO SO A LINHA DO SET LOTE.
 //*--------------------------------------------------------------------
-//         SET LOTE=&SYSUID..CTB.LOTE.EXEMPLO
+//         SET LOTE=&SYSUID..CTB.LOTE.TESTE
 //*
 //*--------------------------------------------------------------------
 //* STEP005 - APAGA AS SAIDAS DA EXECUCAO ANTERIOR
