@@ -210,3 +210,6 @@ O arquivo DOCUMENTACAO.pdf contém o fluxograma do job, com os steps, os arquivo
 e os desvios de código por retorno. O diagrama do fluxo de dados do lote do dia, e a documentação dos layouts dos arquivos campo a campo. 
 
 No arquivo TESTES.pdf constam as evidências dos testes executados considerando as regras de negócio e cenários adicionais. 
+
+Slide com apresentação da solução:
+https://docs.google.com/presentation/d/1UCwa6NlO9ldR2RZuRuouS6vqdMpouM7LvRI_ZAKwfYk/edit?usp=drive_link
